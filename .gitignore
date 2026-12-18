@@ -1,0 +1,14 @@
+.env
+.venv/
+indie-implementation/
+data/
+resources/
+notes/
+RAG-plan.md
+__pycache__/
+*.py[cod]
+*.out
+.vscode/
+.DS_Store
+Thumbs.db
+

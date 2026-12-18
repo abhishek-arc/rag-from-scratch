@@ -1,6 +1,6 @@
 # RAG From Scratch
 
-A Retrieval-Augmented Generation (RAG) pipeline built **from scratch** in Python using **NumPy** and the **Google GenAI SDK** (`google-genai`)—with no high-level orchestration frameworks (no LangChain, LlamaIndex, or managed vector DB wrappers).
+A Retrieval-Augmented Generation (RAG) pipeline built **from scratch** in Python using **NumPy** and the **Google GenAI SDK** (`google-genai`) - with no high-level orchestration frameworks (no LangChain, LlamaIndex, or managed vector DB wrappers).
 
 Designed to understand and implement every stage of RAG from first principles: PDF-to-Markdown parsing, heading-aware & sliding-window chunking, vector embeddings, cosine similarity search, persistent indexing, and grounded LLM generation.
 

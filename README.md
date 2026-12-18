@@ -33,7 +33,7 @@ rag-from-scratch/
     ├── pdf_parser.py       # PDF-to-Markdown extraction using Docling (with page_range support)
     ├── chunker.py          # Markdown cleanup, heading-based section splitting, and sliding-window overlap chunking
     ├── indexer.py          # Builds and persists metadata records (records.json) & vector matrix (embeddings.npy)
-    └── rag_app.py          # Interactive query CLI over the persisted index (in progress)
+    └── rag_app.py          # Interactive query CLI over the persisted index with citations
 ```
 
 ---
@@ -45,6 +45,7 @@ rag-from-scratch/
 - **Heading-Aware + Sliding-Window Chunking:** Splits Markdown by `#` headings first so unrelated sections never bleed together, then chunks each section with configurable `chunk_size` and `overlap` while attaching metadata (`chunk_id`, `source`, `section`, `text`).
 - **Two-Layer Grounding:** Filters weak matches with a `min_score` cosine threshold and constrains generation (`gemini-3.5-flash-lite`) to answer strictly from retrieved context.
 - **Persistent Disk Index:** Saves chunk metadata (`records.json`) and binary float32 embeddings (`embeddings.npy`) separately so documents are indexed once and queried quickly.
+- **Resilient Generation:** Handles transient API `503 ServerError` responses with automatic model fallback.
 
 ---
 
@@ -81,6 +82,10 @@ GEMINI_API_KEY=your_gemini_api_key_here
   ```powershell
   uv run src/indexer.py
   ```
+- **Query the persisted index interactively:**
+  ```powershell
+  uv run src/rag_app.py
+  ```
 
 ---
 
@@ -90,6 +95,6 @@ GEMINI_API_KEY=your_gemini_api_key_here
 - [x] PDF parsing to Markdown with Docling
 - [x] Heading-aware & sliding-window chunking with metadata
 - [x] Persistent disk index (`records.json` + `embeddings.npy`)
-- [ ] Interactive query CLI with section citations (`src/rag_app.py`)
+- [x] Interactive query CLI with section citations (`src/rag_app.py`)
 - [ ] Hybrid search (BM25 + dense vectors via Reciprocal Rank Fusion)
 - [ ] Automated retrieval & faithfulness evaluation

@@ -16,7 +16,7 @@ PDF (Docling) ──▶ Markdown ──▶ Clean & Heading-Aware Chunking ──
                                                                             ▼
                                                            data/index/ (records.json + embeddings.npy)
                                                                             │
-User Query ──▶ Query Embedding ──▶ Cosine Similarity (NumPy) ──▶ Top-k + min_score ──▶ Grounded LLM Answer
+User Query ──▶ Dense (Cosine) + Sparse (BM25) ──▶ Reciprocal Rank Fusion (RRF) ──▶ Grounded LLM Answer
 ```
 
 ---
@@ -33,7 +33,9 @@ rag-from-scratch/
     ├── pdf_parser.py       # PDF-to-Markdown extraction using Docling (with page_range support)
     ├── chunker.py          # Markdown cleanup, heading-based section splitting, and sliding-window overlap chunking
     ├── indexer.py          # Builds and persists metadata records (records.json) & vector matrix (embeddings.npy)
-    └── rag_app.py          # Interactive query CLI over the persisted index with citations
+    ├── bm25.py             # BM25 keyword tokenization, corpus stats, and scoring from scratch
+    ├── hybrid.py           # Reciprocal Rank Fusion (RRF) merging dense & sparse rankings
+    └── rag_app.py          # Interactive hybrid RAG query CLI over the persisted index with citations
 ```
 
 ---
@@ -41,7 +43,8 @@ rag-from-scratch/
 ## Key Engineering Details
 
 - **Asymmetric Retrieval Embeddings:** Embeds document chunks with `task_type="RETRIEVAL_DOCUMENT"` and search queries with `task_type="RETRIEVAL_QUERY"` using `gemini-embedding-001`.
-- **Cosine Similarity from Scratch:** Computes normalized dot products across the `(N, 3072)` NumPy matrix using `np.dot`, `np.linalg.norm(..., axis=1)`, and `np.argsort`.
+- **Cosine Similarity & BM25 from Scratch:** Computes normalized dot products across the `(N, 3072)` NumPy matrix (`np.dot`, `np.linalg.norm`) alongside custom BM25 (`TF-IDF` + length normalization) keyword scoring.
+- **Hybrid Search via Reciprocal Rank Fusion (RRF):** Merges dense semantic rankings and sparse BM25 rankings using `1 / (k + rank)` (`k=60`) so exact identifiers and semantic phrasing both surface.
 - **Heading-Aware + Sliding-Window Chunking:** Splits Markdown by `#` headings first so unrelated sections never bleed together, then chunks each section with configurable `chunk_size` and `overlap` while attaching metadata (`chunk_id`, `source`, `section`, `text`).
 - **Two-Layer Grounding:** Filters weak matches with a `min_score` cosine threshold and constrains generation (`gemini-3.5-flash-lite`) to answer strictly from retrieved context.
 - **Persistent Disk Index:** Saves chunk metadata (`records.json`) and binary float32 embeddings (`embeddings.npy`) separately so documents are indexed once and queried quickly.
@@ -96,5 +99,5 @@ GEMINI_API_KEY=your_gemini_api_key_here
 - [x] Heading-aware & sliding-window chunking with metadata
 - [x] Persistent disk index (`records.json` + `embeddings.npy`)
 - [x] Interactive query CLI with section citations (`src/rag_app.py`)
-- [ ] Hybrid search (BM25 + dense vectors via Reciprocal Rank Fusion)
+- [x] Hybrid search (BM25 + dense vectors via Reciprocal Rank Fusion)
 - [ ] Automated retrieval & faithfulness evaluation

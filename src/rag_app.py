@@ -7,6 +7,9 @@ from google.genai import types
 from google.genai import errors
 from dotenv import load_dotenv
 from minimal_rag import embed_texts, cosine_similarity
+from hybrid import rrf_merge
+from bm25 import bm25_search, build_bm25_stats
+from collections import Counter
 
 def retrieve_record(
     query: str, client: genai.Client,
@@ -24,6 +27,24 @@ def retrieve_record(
         if scores[idx] >= min_score:
             block = (records[idx], float(scores[idx]))
             results.append(block)
+
+    return results
+
+def hybrid_retriever(
+    query: str, client: genai.Client,
+    records: list[dict], embeddings: np.ndarray,
+    bm25_stats: tuple[list[Counter], Counter, float],
+    top_k: int =3, min_score: float = 0.0
+) -> list[tuple[dict,float]]:
+
+    dense_retrieval = retrieve_record(query, client, records, embeddings, 10, 0)
+
+    doc_tfs, doc_freqs, avg_dl = bm25_stats
+    bm25_retrieval = bm25_search(query, records, doc_tfs, doc_freqs, avg_dl, 10)
+
+    ranked_lists = [dense_retrieval, bm25_retrieval]
+
+    results = rrf_merge(ranked_lists, top_k=top_k)
 
     return results
 
@@ -73,6 +94,12 @@ if __name__ == "__main__":
     records = json.loads((index_dir/"records.json").read_text(encoding="utf-8"))
     embeddings = np.load(index_dir/"embeddings.npy")
 
+    docs = []
+    for record in records:
+        docs.append(record["text"])
+
+    bm25_stats = build_bm25_stats(docs)
+
 
 
     # print(len(results))
@@ -86,10 +113,16 @@ if __name__ == "__main__":
         if ask == "exit":
             break
 
-        results = retrieve_record(ask, client, records, embeddings)
+        # results = retrieve_record(ask, client, records, embeddings)
 
-        answer = generate_answer(ask, results, client)
+        # answer = generate_answer(ask, results, client)
 
+        results_hybrid = hybrid_retriever(ask, client, records, embeddings,bm25_stats)
+
+        answer = generate_answer(ask, results_hybrid, client)
         print(answer + "\n\n")
+
+        # for record, score in results_hybrid:
+        #     print(f'chunk_id: {record["chunk_id"]}, score: {score}')
 
 

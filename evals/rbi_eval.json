@@ -1,0 +1,43 @@
+[
+    {
+        "question": "What are the objectives of the Guidance?", 
+        "expected_ids": [9]
+    },
+    {
+        "question": "Where should stakeholders email feedback?", 
+        "expected_ids": [11]
+    },
+    {
+        "question": "What are the Seven Sutras?", 
+        "expected_ids": [13]
+    },
+    {
+        "question": "Does this Guidance apply to agentic AI systems?", 
+        "expected_ids": [6]
+    },
+        {
+        "question": "Which financial activities are mentioned as applications of AI?",
+        "expected_ids": [0]
+    },
+    {
+        "question": "Is the RAAI Guidance mandatory or voluntary for financial entities?",
+        "expected_ids": [2]
+    },
+    {
+        "question": "Which national and international reports or guidelines did the RAAI Guidance draw upon?",
+        "expected_ids": [4]
+    },
+    {
+        "question": "Does the RAAI Guidance replace or modify existing laws and regulatory requirements?",
+        "expected_ids": [5]
+    },
+    {
+        "question": "What factors determine how strictly an entity should apply the Guidance?",
+        "expected_ids": [7]
+    },
+    {
+        "question": "Could the Reserve Bank later issue formal guidelines or directions on AI?",
+        "expected_ids": [12]
+    }
+    
+]

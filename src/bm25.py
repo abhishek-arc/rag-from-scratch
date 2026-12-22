@@ -106,7 +106,7 @@ if __name__ == "__main__":
 
     chunks = []
     for record in records:
-        chunks.append(record["text"])
+        chunks.append(record["contextual_text"])
 
     doc_tfs, doc_freqs, avg_dl = build_bm25_stats(chunks)
 

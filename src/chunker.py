@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import re
 
@@ -35,21 +34,26 @@ def split_by_heading(text: str) -> list[tuple[str,str]]:
 
     lines = text.splitlines()
     sections = []
-    current_title = "preamble"
+    pending_headings = []
     current_lines =  []
     for line in lines:
         if line.startswith("#"):
             body = "\n".join(current_lines).strip()
             if body:
-                sections.append((current_title, body))
-            current_title = line.lstrip("# ").strip()
-            current_lines = []
+                title = " > ".join(pending_headings) or "preamble"
+                sections.append((title, body))
+                current_lines = []
+                pending_headings = []
+            heading = line.lstrip("# ").strip()
+            pending_headings.append(heading)
+            
         else:
             current_lines.append(line.strip())
     
     body = "\n".join(current_lines).strip()
     if body:
-        sections.append((current_title, body))
+        title = " > ".join(pending_headings) or "preamble"
+        sections.append((title, body))
 
     return sections
 
@@ -68,6 +72,7 @@ def build_chunks(
                 "chunk_id": len(records),
                 "section": section_title,
                 "source": source,
+                "contextual_text": f"Source: {source} | Section: {section_title}\n{chunk}"
             }
             records.append(one_chunk)
 
@@ -92,6 +97,9 @@ if __name__ == "__main__":
 
     records = build_chunks(text, source="RBI-2026-27-327.pdf", chunk_size=800, overlap=150)
 
-    print(len(records))
-    print(records[-1]["section"])
+    # print(len(records))
+    # print(records[-1]["section"])
+
+    for rec in records:
+        print(f'{rec["chunk_id"]} : {rec["section"]}')
 

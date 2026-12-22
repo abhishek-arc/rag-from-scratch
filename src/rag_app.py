@@ -96,7 +96,8 @@ if __name__ == "__main__":
 
     docs = []
     for record in records:
-        docs.append(record["text"])
+        # docs.append(record["text"])
+        docs.append(record["contextual_text"])
 
     bm25_stats = build_bm25_stats(docs)
 

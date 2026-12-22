@@ -22,7 +22,7 @@ if __name__ == "__main__":
 
     chunks = []
     for record in records:
-        chunk = record["text"]
+        chunk = record["contextual_text"]
         chunks.append(chunk)
 
     embeddings = embed_texts(client, chunks, task_type="RETRIEVAL_DOCUMENT")

@@ -6,10 +6,14 @@ from google import genai
 from google.genai import types
 from google.genai import errors
 from dotenv import load_dotenv
+from sentence_transformers import CrossEncoder
 from minimal_rag import embed_texts, cosine_similarity
 from hybrid import rrf_merge
 from bm25 import bm25_search, build_bm25_stats
+from reranker import rerank
+from query_rewrite import rewrite_query
 from collections import Counter
+
 
 def retrieve_record(
     query: str, client: genai.Client,
@@ -89,6 +93,7 @@ def generate_answer(
 if __name__ == "__main__":
     load_dotenv()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    reranker_model = CrossEncoder("BAAI/bge-reranker-base")
 
     index_dir = Path(__file__).parent.parent/"data"/"index"
     records = json.loads((index_dir/"records.json").read_text(encoding="utf-8"))
@@ -102,28 +107,26 @@ if __name__ == "__main__":
     bm25_stats = build_bm25_stats(docs)
 
 
-
-    # print(len(results))
-    # print(results[0][1])
-    # print(results[0][0]["text"][:80])
+    history = []
 
     while True:
-        ask = input("What is you question? ").strip()
-        if not ask:
+        raw_query = input("What is your question? ").strip()
+        if not raw_query:
             continue
-        if ask == "exit":
+        if raw_query == "exit":
             break
 
-        # results = retrieve_record(ask, client, records, embeddings)
+        search_query = rewrite_query(raw_query,history,client)
 
-        # answer = generate_answer(ask, results, client)
+        results_hybrid = hybrid_retriever(search_query, client, records, embeddings,bm25_stats, top_k=10)
 
-        results_hybrid = hybrid_retriever(ask, client, records, embeddings,bm25_stats)
+        retrieved = rerank(search_query, results_hybrid, reranker_model)
 
-        answer = generate_answer(ask, results_hybrid, client)
+        answer = generate_answer(search_query, retrieved, client)
         print(answer + "\n\n")
 
-        # for record, score in results_hybrid:
-        #     print(f'chunk_id: {record["chunk_id"]}, score: {score}')
+        history.append({"role": "user", "content": raw_query})
+        history.append({"role": "assistant", "content": answer})
+
 
 

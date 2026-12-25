@@ -101,14 +101,14 @@ if __name__ == "__main__":
     
 
 
-    # hit_k, mrr = evaluate(dense_fn, eval_set=eval_set,top_k=3)
-    # print(f'dense_retrieval: {hit_k}, {mrr}')
-    # hit_k, mrr = evaluate(bm25_fn, eval_set=eval_set,top_k=3)
-    # print(f'bm25_retrieval: {hit_k}, {mrr}')
-    # hit_k, mrr = evaluate(hybrid_fn, eval_set=eval_set,top_k=3)
-    # print(f'hybrid_retrieval: {hit_k}, {mrr}')
-    # hit_k, mrr = evaluate(rerank_fn1, eval_set=eval_set,top_k=3)
-    # print(f'rerankmodel1_retrieval: {hit_k}, {mrr}')
-    hit_k, mrr = evaluate(rerank_fn2, eval_set=eval_set,top_k=3,  verbose=True)
+    hit_k, mrr = evaluate(dense_fn, eval_set=eval_set,top_k=3)
+    print(f'dense_retrieval: {hit_k}, {mrr}')
+    hit_k, mrr = evaluate(bm25_fn, eval_set=eval_set,top_k=3)
+    print(f'bm25_retrieval: {hit_k}, {mrr}')
+    hit_k, mrr = evaluate(hybrid_fn, eval_set=eval_set,top_k=3)
+    print(f'hybrid_retrieval: {hit_k}, {mrr}')
+    hit_k, mrr = evaluate(rerank_fn1, eval_set=eval_set,top_k=3)
+    print(f'rerankmodel1_retrieval: {hit_k}, {mrr}')
+    hit_k, mrr = evaluate(rerank_fn2, eval_set=eval_set,top_k=3)
     print(f'rerankmodel2_retrieval: {hit_k}, {mrr}')
     

@@ -12,7 +12,7 @@ if __name__ == "__main__":
     load_dotenv()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     
-    file_path = Path(__file__).parent.parent/"data"/"rbi_preview.md"
+    file_path = Path(__file__).parent.parent/"data"/"rbi_full.md"
 
     text = file_path.read_text(encoding="utf-8")
 
@@ -25,7 +25,7 @@ if __name__ == "__main__":
         chunk = record["contextual_text"]
         chunks.append(chunk)
 
-    embeddings = embed_texts(client, chunks, task_type="RETRIEVAL_DOCUMENT")
+    embeddings = embed_texts(client, chunks, task_type="RETRIEVAL_DOCUMENT", batch_size=50)
 
     index_dir = Path(__file__).parent.parent/"data"/"index"
     index_dir.mkdir(parents= True, exist_ok= True)

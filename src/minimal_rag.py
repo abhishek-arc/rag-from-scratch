@@ -1,10 +1,12 @@
+from tenacity import retry
 import os
 from pathlib import Path
-
+import time
 import numpy as np
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from google.genai import errors
 
 
 # Step 1: Load and chunk the source document.
@@ -23,17 +25,35 @@ def load_chunks(file_path: Path) -> list[str]:
 # Using task_type="RETRIEVAL_DOCUMENT" for stored chunks and "RETRIEVAL_QUERY"
 # for questions helps the embedding model align answers with questions.
 def embed_texts(
-    client: genai.Client, texts: list[str], task_type: str
+    client: genai.Client,
+    texts: list[str],
+    task_type: str,
+    batch_size: int = 50
 ) -> np.ndarray:
-    response = client.models.embed_content(
-        model="gemini-embedding-001",
-        contents=texts,
-        config=types.EmbedContentConfig(task_type=task_type),
-    )
-    vectors = []
-    for emb in response.embeddings:
-        vectors.append(emb.values)
-    return np.array(vectors, dtype=np.float32)
+    if not texts:
+        return np.empty((0,0), dtype=np.float32)
+
+    all_batches = []
+    for start in range(0, len(texts), batch_size):
+        for attempt in range(5):
+            try:
+                response = client.models.embed_content(
+                    model="gemini-embedding-001",
+                    contents=texts[start:start+batch_size],
+                    config=types.EmbedContentConfig(task_type=task_type),
+                )
+                for emb in response.embeddings:
+                    all_batches.append(emb.values)
+                break
+            except(errors.ClientError, errors.ServerError) as exc:
+                if "429" in str(exc) or isinstance(exc, errors.ServerError):
+                    time.sleep(20* (attempt+1))
+                else:
+                    raise
+        else:
+            raise RuntimeError("Failed after 5 attempts")
+    
+    return np.vstack(all_batches).astype(np.float32)
 
 def cosine_similarity(
     query_vec : np.ndarray, doc_matrix: np.ndarray

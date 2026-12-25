@@ -1,43 +1,84 @@
 [
-    {
-        "question": "What are the objectives of the Guidance?", 
-        "expected_ids": [9]
-    },
-    {
-        "question": "Where should stakeholders email feedback?", 
-        "expected_ids": [11]
-    },
-    {
-        "question": "What are the Seven Sutras?", 
-        "expected_ids": [13]
-    },
-    {
-        "question": "Does this Guidance apply to agentic AI systems?", 
-        "expected_ids": [6]
-    },
-        {
-        "question": "Which financial activities are mentioned as applications of AI?",
-        "expected_ids": [0]
-    },
-    {
-        "question": "Is the RAAI Guidance mandatory or voluntary for financial entities?",
-        "expected_ids": [2]
-    },
-    {
-        "question": "Which national and international reports or guidelines did the RAAI Guidance draw upon?",
-        "expected_ids": [4]
-    },
-    {
-        "question": "Does the RAAI Guidance replace or modify existing laws and regulatory requirements?",
-        "expected_ids": [5]
-    },
-    {
-        "question": "What factors determine how strictly an entity should apply the Guidance?",
-        "expected_ids": [7]
-    },
-    {
-        "question": "Could the Reserve Bank later issue formal guidelines or directions on AI?",
-        "expected_ids": [12]
-    }
-    
+  {
+    "question": "Where can stakeholders send suggestions on the RAAI Guidance, and what subject line should they use?",
+    "expected_ids": [41]
+},
+
+  {
+    "question": "Is the RAAI Guidance legally binding on banks and fintechs, or is it optional?",
+    "expected_ids": [32]
+},
+
+  {
+    "question": "What are the names of the Seven Sutras that Entities are to be guided by?",
+    "expected_ids": [43]
+},
+  {
+    "question": "Who has to approve an Entity's AI strategy and policy, and can this oversight be exercised through a committee?",
+    "expected_ids": [49, 55]
+},
+  {
+    "question": "In the three lines of AI responsibility, which functions form the second line and what are they responsible for?",
+    "expected_ids": [59, 60]
+},
+  {
+    "question": "What do human-in-the-loop, human-on-the-loop and human-in-command each mean in the Guidance?",
+    "expected_ids": [65, 66]
+},
+  {
+    "question": "Can a high-impact AI use case be placed in a lower risk tier just because a human oversees it or the technique is simple?",
+    "expected_ids": [63]
+},
+  {
+    "question": "What kinds of AI applications should Entities consider to reach customers facing language, digital or accessibility barriers?",
+    "expected_ids": [70]
+},
+  {
+    "question": "Which existing laws, RBI directions and guidance does the document name as applying to an AI system's data, models, IT outsourcing and cybersecurity?",
+    "expected_ids": [82, 85, 100, 122]
+},
+  {
+    "question": "Why should slow deterioration of a deployed model be watched separately from sudden failures?",
+    "expected_ids": [92]
+},
+  {
+    "question": "After an AI system is retired, how long should its records be kept and who needs to be informed?",
+    "expected_ids": [96]
+},
+  {
+    "question": "What details should be recorded for each system in the AI inventory?",
+    "expected_ids": [97]
+},
+  {
+    "question": "What should an Entity do when a vendor cannot share complete information about its AI model?",
+    "expected_ids": [102, 139]
+},
+  {
+    "question": "If a bank uses a vendor's AI system and customers are harmed, can the bank pass the responsibility to the vendor?",
+    "expected_ids": [46, 104]
+},
+  {
+    "question": "What should an AI Provider do before retraining or upgrading the version of a model that Entities already use, and why?",
+    "expected_ids": [109]
+},
+  {
+    "question": "How should an autonomous agent's actions be traceable, and what is needed to stop the agent if it misbehaves?",
+    "expected_ids": [115]
+},
+  {
+    "question": "Do customers have to be told when they are chatting with an AI or receiving AI-generated content?",
+    "expected_ids": [113, 119]
+},
+  {
+    "question": "Can a customer refuse to deal with a chatbot and ask for a person instead?",
+    "expected_ids": [120]
+},
+  {
+    "question": "For which AI systems should red-team exercises be considered, and what decides how deep and how frequent they are?",
+    "expected_ids": [125]
+},
+  {
+    "question": "In the personal loan underwriting illustration, what did the Entity finally do about the category of applications that kept needing significant intervention?",
+    "expected_ids": [143]
+}
 ]

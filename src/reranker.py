@@ -5,11 +5,6 @@ from pathlib import Path
 from google import genai
 from dotenv import load_dotenv
 import os
-from rag_app import hybrid_retriever
-from bm25 import build_bm25_stats
-
-
-
 
 
 def rerank(
@@ -36,6 +31,9 @@ def rerank(
     return result
 
 if __name__ == "__main__":
+
+    from rag_app import hybrid_retriever
+    from bm25 import build_bm25_stats
 
     load_dotenv()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
